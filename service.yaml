@@ -1,0 +1,13 @@
+# manifests/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-app-service
+spec:
+  selector:
+    app: node-app
+  type: LoadBalancer # Use LoadBalancer for external cloud access, or NodePort for Minikube
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

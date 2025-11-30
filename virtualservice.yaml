@@ -1,0 +1,17 @@
+# manifests/virtualservice.yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: node-app-vs
+spec:
+  # The host where the traffic originates (can be a domain name or a wildcard)
+  hosts:
+  - "*"
+  gateways:
+  - mesh # Uses the Istio sidecar mesh for internal traffic routing
+  http:
+  - name: primary
+    route:
+    # Traffic routing is managed by the Rollout controller
+    - destination:
+        host: node-app-service # Name of the standard Kubernetes Service

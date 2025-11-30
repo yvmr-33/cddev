@@ -1,0 +1,38 @@
+# manifests/rollout.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: node-app-rollout
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: node-app
+  template:
+    metadata:
+      labels:
+        app: node-app
+    spec:
+      containers:
+      - name: node-app-container
+        image: docker.io/yvmr/np:v1.0.0 # BASELINE IMAGE
+        ports:
+        - containerPort: 80
+  
+  # 🎯 CANARY STRATEGY DEFINITION 🎯
+  strategy:
+    canary:
+      # Use Istio to manage traffic routing
+      trafficRouting:
+        istio:
+          virtualService:
+            name: node-app-vs # Name of the VirtualService below
+            routes:
+            - primary
+      
+      # Define the steps for the rollout
+      steps:
+      - setWeight: 20   # Step 1: Send 20% of traffic to the new (Canary) version
+      - pause: {}       # Step 2: Wait indefinitely (manual promotion)
+      - setWeight: 50   # Step 3: Send 50% of traffic to the new version
+      - pause: {duration: 60s} # Step 4: Wait 60 seconds (automated waiting)
