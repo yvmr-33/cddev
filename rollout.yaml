@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: node-app-container
-        image: docker.io/yvmr/np:v1.0.0 # BASELINE IMAGE
+        image: docker.io/yvmr/np:latest# BASELINE IMAGE
         ports:
         - containerPort: 80
   
